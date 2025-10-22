@@ -1,0 +1,8 @@
+﻿{
+  "settings": {
+    "documentationRules": {
+      "companyName": "TaskTide",
+      "fileHeaderTemplate": "Copyright (c) TaskTide.\nThis file is part of TaskTide and is licensed under the MIT License."
+    }
+  }
+}

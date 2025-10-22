@@ -21,3 +21,26 @@
 .vscode/
 .DS_Store
 Thumbs.db
+# dotnet (extra)
+.vs/
+TestResults/
+*.trx
+*.coverage
+*.nupkg
+*.snupkg
+
+# frontend test/coverage caches
+coverage/
+.nyc_output/
+playwright-report/
+playwright/.cache/
+.eslintcache
+
+# common build outputs
+build/
+.next/
+.turbo/
+
+# JetBrains / Rider
+.idea/
+*.sln.iml
