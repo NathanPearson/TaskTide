@@ -1,0 +1,23 @@
+﻿# dotnet
+**/bin/
+**/obj/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.log
+
+# node
+**/node_modules/
+**/dist/
+.pnpm-store/
+
+# env/config
+.env
+.env.*
+!.env.example
+
+# tooling / OS
+.vscode/
+.DS_Store
+Thumbs.db
