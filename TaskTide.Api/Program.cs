@@ -1,3 +1,7 @@
+// <copyright file="Program.cs" company="TaskTide">
+// Copyright (c) TaskTide. All rights reserved.
+// </copyright>
+
 var builder = WebApplication.CreateBuilder(args);
 
 // OpenAPI/Swagger (scaffold only)
