@@ -1,7 +1,7 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-const API = "http://localhost:5249";
+const API = 'https://localhost:7043';
 
 export default defineConfig({
   plugins: [react()],
@@ -9,9 +9,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      "/health": { target: API, changeOrigin: true },
-      "/swagger": { target: API, changeOrigin: true },
-      // '/api': { target: API, changeOrigin: true }
+      '/health': { target: API, changeOrigin: true, secure: false },
+      '/swagger': { target: API, changeOrigin: true, secure: false },
+      '/api': { target: API, changeOrigin: true, secure: false },
     },
   },
 });

@@ -2,6 +2,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TaskTide.Domain\TaskTide.Domain.csproj" />
+    <ProjectReference Include="..\TaskTide.Application\TaskTide.Application.csproj" />
+    <ProjectReference Include="..\TaskTide.Domain\TaskTide.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -5,6 +5,8 @@
 namespace TaskTide.Infrastructure;
 
 using Microsoft.Extensions.DependencyInjection;
+using TaskTide.Application.Abstractions;
+using TaskTide.Infrastructure.Persistence;
 
 /// <summary>
 /// Extension methods to register Infrastructure services (persistence, adapters, etc.).
@@ -18,6 +20,7 @@ public static class DependencyInjection
     /// <returns>The same <see cref="IServiceCollection"/> instance for chaining.</returns>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
+        services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
         return services;
     }
 }

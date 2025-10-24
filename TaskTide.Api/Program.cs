@@ -8,6 +8,7 @@ using TaskTide.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure();
+builder.Services.AddControllers();
 
 // OpenAPI / Swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -35,5 +36,7 @@ app.UseSwaggerUI(options =>
 });
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+app.MapControllers();
 
 app.Run();

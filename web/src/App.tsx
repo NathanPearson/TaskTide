@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   AppBar,
   Box,
@@ -9,27 +9,43 @@ import {
   Button,
   Paper,
   Stack,
-} from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
-
-type Health = { status: string };
+  TextField,
+  Grid,
+  List,
+  ListItem,
+  ListItemText,
+  Checkbox,
+} from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
+import { createTask, listTasks, completeTask, type TaskItem } from './api/tasks';
 
 export default function App() {
-  const [health, setHealth] = useState<Health | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [tasks, setTasks] = useState<TaskItem[]>([]);
+  const [title, setTitle] = useState('');
+  const [desc, setDesc] = useState('');
+
+  const refresh = () => listTasks().then(setTasks);
 
   useEffect(() => {
-    fetch("/health")
-      .then(async (r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then((data: Health) => setHealth(data))
-      .catch((e) => setError(String(e)));
+    refresh().catch(console.error);
   }, []);
 
+  async function onAdd(e: React.FormEvent) {
+    e.preventDefault();
+    if (!title.trim()) return;
+    await createTask({ title: title.trim(), description: desc || undefined });
+    setTitle('');
+    setDesc('');
+    await refresh();
+  }
+
+  async function onComplete(id: string) {
+    await completeTask(id);
+    await refresh();
+  }
+
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
       <AppBar position="static" color="primary">
         <Toolbar>
           <IconButton size="large" edge="start" color="inherit" sx={{ mr: 2 }}>
@@ -38,29 +54,70 @@ export default function App() {
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
             TaskTide
           </Typography>
-          <Button
-            color="inherit"
-            href="http://localhost:5249/swagger"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <Button color="inherit" href="http://localhost:5249/swagger" target="_blank">
             Swagger
           </Button>
         </Toolbar>
       </AppBar>
 
       <Container sx={{ py: 4 }}>
-        <Stack spacing={2}>
-          <Typography variant="h4">Welcome 👋</Typography>
+        <Stack spacing={3}>
           <Paper sx={{ p: 2 }}>
-            <Typography variant="subtitle1" gutterBottom>
-              API Health
+            <Typography variant="h6" gutterBottom>
+              Add Task
             </Typography>
-            <Typography variant="body2" sx={{ fontFamily: "monospace" }}>
-              {error
-                ? `Error: ${error}`
-                : JSON.stringify(health ?? { status: "loading..." })}
+            <Box component="form" onSubmit={onAdd}>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Title"
+                    fullWidth
+                    value={title}
+                    onChange={e => setTitle(e.target.value)}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Description"
+                    fullWidth
+                    value={desc}
+                    onChange={e => setDesc(e.target.value)}
+                  />
+                </Grid>
+                <Grid item xs={12}>
+                  <Button type="submit" variant="contained">
+                    Add
+                  </Button>
+                </Grid>
+              </Grid>
+            </Box>
+          </Paper>
+
+          <Paper sx={{ p: 2 }}>
+            <Typography variant="h6" gutterBottom>
+              Tasks
             </Typography>
+            <List>
+              {tasks.map(t => (
+                <ListItem
+                  key={t.id}
+                  secondaryAction={
+                    <Checkbox
+                      edge="end"
+                      checked={t.isCompleted}
+                      onChange={() => onComplete(t.id)}
+                    />
+                  }
+                >
+                  <ListItemText
+                    primary={t.title}
+                    secondary={t.description ?? undefined}
+                    sx={{ textDecoration: t.isCompleted ? 'line-through' : 'none' }}
+                  />
+                </ListItem>
+              ))}
+              {tasks.length === 0 && <Typography variant="body2">No tasks yet.</Typography>}
+            </List>
           </Paper>
         </Stack>
       </Container>

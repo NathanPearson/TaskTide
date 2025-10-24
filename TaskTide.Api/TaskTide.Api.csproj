@@ -16,6 +16,7 @@
   <ItemGroup>
     <ProjectReference Include="..\TaskTide.Application\TaskTide.Application.csproj" />
     <ProjectReference Include="..\TaskTide.Infrastructure\TaskTide.Infrastructure.csproj" />
+    <ProjectReference Include="..\TaskTide.Domain\TaskTide.Domain.csproj" />
   </ItemGroup>
 
 </Project>
