@@ -1,0 +1,28 @@
+{
+  "name": "tasktide",
+  "version": "1.0.0",
+  "description": "Modern, team-ready to-do app (.NET + React). Initial commit.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web \"dotnet watch --project TaskTide.Api\" \"npm run dev --prefix web\"",
+    "dev:api": "dotnet watch --project TaskTide.Api",
+    "dev:web": "npm run dev --prefix web"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NathanPearson/TaskTide.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NathanPearson/TaskTide/issues"
+  },
+  "homepage": "https://github.com/NathanPearson/TaskTide#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
