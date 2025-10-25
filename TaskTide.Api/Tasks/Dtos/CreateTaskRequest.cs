@@ -4,4 +4,4 @@
 
 namespace TaskTide.Api.Tasks.Dtos;
 
-public sealed record CreateTaskRequest(string Title, string? Description, DateTime? DueUtc);
+public sealed record CreateTaskRequest(string Title, string? Description, DateTime? DueUtc, Guid ProjectId);

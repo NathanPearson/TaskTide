@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { listTasks, createTask, completeTask } from '../api/tasks';
+import { listTasks, createTask, completeTask, softDeleteTask, moveTask } from '../api/tasks';
 import type { Task, CreateTaskInput } from '../models/task';
 
 export function useTasks() {
@@ -12,12 +12,12 @@ export function useTasks() {
       setError(null);
       setTasks(await listTasks());
     } catch (e) {
-      setError(String(e));
+      setError(e instanceof Error ? e.message : String(e));
     }
   }, []);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   const add = useCallback(
@@ -25,12 +25,10 @@ export function useTasks() {
       setBusy(true);
       try {
         const created = await createTask(input);
-        // show it right away
         setTasks(prev => (prev ? [created, ...prev] : [created]));
-        // then re-sync from server (guards against any mismatch)
         await refresh();
       } catch (e) {
-        setError(String(e));
+        setError(e instanceof Error ? e.message : String(e));
       } finally {
         setBusy(false);
       }
@@ -45,7 +43,7 @@ export function useTasks() {
         await completeTask(id);
         await refresh();
       } catch (e) {
-        setError(String(e));
+        setError(e instanceof Error ? e.message : String(e));
       } finally {
         setBusy(false);
       }
@@ -53,5 +51,37 @@ export function useTasks() {
     [refresh],
   );
 
-  return { tasks, error, busy, add, complete, refresh };
+  const remove = useCallback(
+    async (id: string) => {
+      setBusy(true);
+      try {
+        setTasks(prev => (prev ? prev.filter(t => t.id !== id) : prev));
+        await softDeleteTask(id);
+        await refresh();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+        await refresh();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [refresh],
+  );
+
+  const move = useCallback(
+    async (id: string, projectId: string) => {
+      setBusy(true);
+      try {
+        await moveTask(id, projectId);
+        await refresh();
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [refresh],
+  );
+
+  return { tasks, error, busy, add, complete, remove, move, refresh };
 }

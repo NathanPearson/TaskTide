@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import { Routes, Route } from 'react-router-dom';
 import TasksPage from './pages/TasksPage';
+import ProjectsPage from './pages/ProjectsPage';
 
 const theme = createTheme({ palette: { mode: 'light' } });
 
@@ -26,6 +27,7 @@ export default function App() {
       <Container sx={{ py: 3 }}>
         <Routes>
           <Route path="/" element={<TasksPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
         </Routes>
       </Container>
     </ThemeProvider>

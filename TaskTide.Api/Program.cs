@@ -26,7 +26,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddInfrastructure();
 builder.Services.AddControllers(o =>
 {
-    _ = o.Filters.Add<TaskTide.Api.Infrastructure.UnitOfWorkActionFilter>();
+    o.Filters.Add<TaskTide.Api.Infrastructure.UnitOfWorkActionFilter>();
 });
 
 builder.Services.AddFluentValidationAutoValidation();
@@ -75,7 +75,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 if (app.Environment.IsDevelopment())
 {
     // DEV: send "/" to the Vite dev server
-    _ = app.MapGet("/", () => Results.Redirect("http://localhost:5173/"));
+    app.MapGet("/", () => Results.Redirect("http://localhost:5173/"));
 }
 else
 {
@@ -87,23 +87,23 @@ else
         var provider = new PhysicalFileProvider(webRoot);
 
         // Serve index.html at "/"
-        _ = app.UseDefaultFiles(new DefaultFilesOptions
+        app.UseDefaultFiles(new DefaultFilesOptions
         {
             FileProvider = provider,
             DefaultFileNames = ["index.html"],
         });
 
         // Serve static assets (assets, css, js, images…)
-        _ = app.UseStaticFiles(new StaticFileOptions
+        app.UseStaticFiles(new StaticFileOptions
         {
             FileProvider = provider,
-            RequestPath = ""
+            RequestPath = "",
         });
 
         // SPA fallback: any non-API route goes to index.html
-        _ = app.MapFallbackToFile("index.html", new StaticFileOptions
+        app.MapFallbackToFile("index.html", new StaticFileOptions
         {
-            FileProvider = provider
+            FileProvider = provider,
         });
     }
 }

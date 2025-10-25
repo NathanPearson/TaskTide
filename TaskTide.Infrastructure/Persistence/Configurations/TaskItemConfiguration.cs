@@ -11,21 +11,23 @@ public sealed class TaskItemConfiguration : IEntityTypeConfiguration<TaskItem>
 {
     public void Configure(EntityTypeBuilder<TaskItem> builder)
     {
-        _ = builder.HasKey(x => x.Id);
+        builder.HasKey(x => x.Id);
 
-        _ = builder.Property(x => x.Title)
+        builder.Property(x => x.Title)
             .IsRequired()
             .HasMaxLength(200);
 
-        _ = builder.Property(x => x.Description)
+        builder.Property(x => x.Description)
             .HasMaxLength(2000);
 
-        _ = builder.Property(x => x.DueUtc);
+        builder.Property(x => x.DueUtc);
 
-        _ = builder.Property(x => x.IsCompleted)
+        builder.Property(x => x.IsCompleted)
             .IsRequired();
+        builder.Property(x => x.ProjectId);
 
-        // Example index (helps later when SQL-backed)
-        _ = builder.HasIndex(x => new { x.IsCompleted, x.DueUtc });
+        builder.Property(t => t.IsDeleted).HasDefaultValue(false);
+
+        builder.HasIndex(x => new { x.IsCompleted, x.DueUtc });
     }
 }

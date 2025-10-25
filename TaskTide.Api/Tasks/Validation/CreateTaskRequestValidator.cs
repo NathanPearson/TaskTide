@@ -1,4 +1,4 @@
-// <copyright file="CreateTaskValidator.cs" company="TaskTide">
+// <copyright file="CreateTaskRequestValidator.cs" company="TaskTide">
 // Copyright (c) TaskTide. All rights reserved.
 // </copyright>
 
@@ -11,9 +11,9 @@ public sealed class CreateTaskRequestValidator : AbstractValidator<CreateTaskReq
 {
     public CreateTaskRequestValidator()
     {
-        _ = this.RuleFor(x => x.Title).NotEmpty().MaximumLength(200);
-        _ = this.RuleFor(x => x.Description).MaximumLength(2000);
-        _ = this.RuleFor(x => x.DueUtc)
+        RuleFor(x => x.Title).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.Description).MaximumLength(2000);
+        RuleFor(x => x.DueUtc)
             .Must(d => d is null || d.Value.Kind == DateTimeKind.Utc)
             .WithMessage("dueUtc must be UTC or null");
     }
