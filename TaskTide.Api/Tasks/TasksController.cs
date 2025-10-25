@@ -57,7 +57,10 @@ public sealed class TasksController : ControllerBase
     public async Task<IActionResult> Complete(Guid id, [FromServices] ITaskRepository repo, CancellationToken ct)
     {
         var item = await repo.GetAsync(id, ct);
-        if (item is null) return this.NotFound();
+        if (item is null)
+        {
+            return this.NotFound();
+        }
 
         item.Complete();
         await repo.UpdateAsync(item, ct);

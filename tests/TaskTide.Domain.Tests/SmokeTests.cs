@@ -1,4 +1,7 @@
-﻿using FluentAssertions;
+﻿// <copyright file="SmokeTests.cs" company="TaskTide">
+// Copyright (c) TaskTide. All rights reserved.
+// </copyright>
+using FluentAssertions;
 
 public class SmokeTests
 {

@@ -8,8 +8,14 @@ using TaskTide.Domain.Entities;
 public interface ITaskRepository
 {
     Task<TaskItem?> GetAsync(Guid id, CancellationToken ct);
+
     Task<IReadOnlyList<TaskItem>> ListAsync(CancellationToken ct);
+
     Task AddAsync(TaskItem item, CancellationToken ct);
+
     Task UpdateAsync(TaskItem item, CancellationToken ct);
+
     Task DeleteAsync(Guid id, CancellationToken ct);
+
+    Task SaveChangesAsync(CancellationToken ct = default);
 }

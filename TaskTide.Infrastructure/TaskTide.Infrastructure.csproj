@@ -2,8 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TaskTide.Domain\TaskTide.Domain.csproj" />
-    <ProjectReference Include="..\TaskTide.Application\TaskTide.Application.csproj" />
-    <ProjectReference Include="..\TaskTide.Domain\TaskTide.Domain.csproj" />
+    <ProjectReference Include="..\TaskTide.Application\TaskTide.Application.csproj" />    
   </ItemGroup>
 
   <PropertyGroup>
@@ -16,6 +15,9 @@
     <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.MVC" />
   </ItemGroup>
 
 </Project>

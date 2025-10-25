@@ -1,32 +1,35 @@
-export type TaskItem = {
-  id: string;
-  title: string;
-  description?: string | null;
-  dueUtc?: string | null;
-  isCompleted: boolean;
-};
+import type { Task, CreateTaskInput } from '../models/task';
 
-export async function listTasks(): Promise<TaskItem[]> {
-  const r = await fetch('/api/tasks');
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+const base = import.meta.env.VITE_API_BASE ?? '';
+
+async function ensureOk(res: Response) {
+  if (!res.ok) {
+    let msg = '';
+    try {
+      msg = (await res.json())?.title ?? (await res.text());
+    } catch {}
+    throw new Error(`HTTP ${res.status}${msg ? `: ${msg}` : ''}`);
+  }
+  return res;
+}
+
+export async function listTasks(): Promise<Task[]> {
+  const r = await fetch(`${base}/api/tasks`, { cache: 'no-store' });
+  await ensureOk(r);
   return r.json();
 }
 
-export async function createTask(input: {
-  title: string;
-  description?: string;
-  dueUtc?: string | null;
-}) {
-  const r = await fetch('/api/tasks', {
+export async function createTask(input: CreateTaskInput): Promise<Task> {
+  const r = await fetch(`${base}/api/tasks`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(input),
   });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json() as Promise<TaskItem>;
+  await ensureOk(r);
+  return r.json();
 }
 
-export async function completeTask(id: string) {
-  const r = await fetch(`/api/tasks/${id}/complete`, { method: 'POST' });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+export async function completeTask(id: string): Promise<void> {
+  const r = await fetch(`${base}/api/tasks/${id}/complete`, { method: 'POST' });
+  await ensureOk(r);
 }
