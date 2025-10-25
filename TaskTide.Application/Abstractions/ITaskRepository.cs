@@ -9,6 +9,8 @@ public interface ITaskRepository
 {
     Task<TaskItem?> GetAsync(Guid id, CancellationToken ct);
 
+    Task<TaskItem?> GetIncludingDeletedAsync(Guid id, CancellationToken ct);
+
     Task<IReadOnlyList<TaskItem>> ListAsync(CancellationToken ct);
 
     Task AddAsync(TaskItem item, CancellationToken ct);
@@ -16,6 +18,8 @@ public interface ITaskRepository
     Task UpdateAsync(TaskItem item, CancellationToken ct);
 
     Task DeleteAsync(Guid id, CancellationToken ct);
+
+    Task RestoreAsync(Guid id, CancellationToken ct);
 
     Task SaveChangesAsync(CancellationToken ct = default);
 }

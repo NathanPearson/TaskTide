@@ -16,12 +16,16 @@ public sealed class TaskItem
 
     public bool IsCompleted { get; private set; }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="TaskItem"/> class.
-    /// </summary>
-    /// <param name="title"></param>
-    /// <param name="description"></param>
-    /// <param name="dueUtc"></param>
+    public bool IsDeleted { get; private set; }
+
+    public DateTimeOffset? DeletedUtc { get; private set; }
+
+    public Guid ProjectId { get; private set; }
+
+    public Project Project { get; private set; } = default!;
+
+    public void MoveToProject(Guid projectId) => ProjectId = projectId;
+
     public TaskItem(string title, string? description = null, DateTime? dueUtc = null)
     {
         if (string.IsNullOrWhiteSpace(title))
@@ -29,25 +33,59 @@ public sealed class TaskItem
             throw new ArgumentException("Title required", nameof(title));
         }
 
-        this.Title = title.Trim();
-        this.Description = string.IsNullOrWhiteSpace(description) ? null : description!.Trim();
-        this.DueUtc = dueUtc;
+        Title = title.Trim();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description!.Trim();
+        DueUtc = dueUtc;
     }
 
     public void Rename(string title)
     {
         if (!string.IsNullOrWhiteSpace(title))
         {
-            this.Title = title.Trim();
+            Title = title.Trim();
         }
     }
 
     public void SetDescription(string? description) =>
-        this.Description = string.IsNullOrWhiteSpace(description) ? null : description!.Trim();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description!.Trim();
 
-    public void SetDue(DateTime? dueUtc) => this.DueUtc = dueUtc;
+    public void SetDue(DateTime? dueUtc) => DueUtc = dueUtc;
 
-    public void Complete() => this.IsCompleted = true;
+    public void Complete() => IsCompleted = true;
 
-    public void Reopen() => this.IsCompleted = false;
+    public void Reopen() => IsCompleted = false;
+
+    public void Update(string title, string? description, DateTime? dueUtc)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Title required", nameof(title));
+        }
+
+        Title = title.Trim();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description!.Trim();
+        DueUtc = dueUtc;
+    }
+
+    public void SoftDelete()
+    {
+        if (IsDeleted)
+        {
+            return;
+        }
+
+        IsDeleted = true;
+        DeletedUtc = DateTimeOffset.UtcNow;
+    }
+
+    public void Restore()
+    {
+        if (!IsDeleted)
+        {
+            return;
+        }
+
+        IsDeleted = false;
+        DeletedUtc = null;
+    }
 }

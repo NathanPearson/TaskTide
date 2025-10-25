@@ -9,6 +9,8 @@ using TaskTide.Application.Abstractions;
 public sealed class EfUnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext db;
+
     public EfUnitOfWork(AppDbContext db) => this.db = db;
+
     public Task<int> SaveChangesAsync(CancellationToken ct = default) => db.SaveChangesAsync(ct);
 }
