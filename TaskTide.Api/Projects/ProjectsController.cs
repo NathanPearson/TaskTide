@@ -32,7 +32,7 @@ public sealed class ProjectsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ProjectDto>> Get(Guid id, CancellationToken ct)
     {
-        var p = await repo.GetAsync(id, ct); // won't find soft-deleted due to filter
+        var p = await repo.GetAsync(id, ct);
         if (p is null)
         {
             return NotFound();
@@ -97,5 +97,16 @@ public sealed class ProjectsController : ControllerBase
         await repo.UpdateAsync(p, ct);
         await repo.SaveChangesAsync(ct);
         return NoContent();
+    }
+
+    // GET /api/projects/deleted
+    [HttpGet("deleted")]
+    [ProducesResponseType(typeof(IEnumerable<ProjectDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> ListDeleted(CancellationToken ct)
+    {
+        var all = await repo.ListIncludingDeletedAsync(ct);
+        var deleted = all.Where(p => p.IsDeleted)
+                        .Select(p => new ProjectDto(p.Id, p.Name, p.Color, p.Tasks.Count));
+        return Ok(deleted);
     }
 }

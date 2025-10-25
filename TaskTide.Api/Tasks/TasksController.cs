@@ -124,4 +124,53 @@ public sealed class TasksController : ControllerBase
         await repo.SaveChangesAsync(ct);
         return NoContent();
     }
+
+    // POST /api/tasks/{id}/move
+    [HttpPost("{id:guid}/move")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Move(
+        Guid id,
+        [FromBody] MoveTaskRequest req,
+        [FromServices] ITaskRepository taskRepo,
+        [FromServices] IProjectRepository projectRepo,
+        CancellationToken ct)
+    {
+        if (req.ProjectId == Guid.Empty)
+        {
+            ModelState.AddModelError(nameof(req.ProjectId), "ProjectId is required.");
+            return ValidationProblem(ModelState);
+        }
+
+        var task = await taskRepo.GetAsync(id, ct);
+        if (task is null)
+        {
+            return NotFound();
+        }
+
+        var project = await projectRepo.GetAsync(req.ProjectId, ct);
+        if (project is null)
+        {
+            ModelState.AddModelError(nameof(req.ProjectId), "Target project not found.");
+            return ValidationProblem(ModelState);
+        }
+
+        task.MoveToProject(req.ProjectId);
+        await taskRepo.UpdateAsync(task, ct);
+        await taskRepo.SaveChangesAsync(ct);
+        return NoContent();
+    }
+
+    // GET /api/tasks/deleted
+    [HttpGet("deleted")]
+    [ProducesResponseType(typeof(IEnumerable<TaskItemDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> ListDeleted(
+        [FromServices] ITaskRepository repo,
+        CancellationToken ct)
+    {
+        var items = await repo.ListIncludingDeletedAsync(ct);
+        var deleted = items.Where(t => t.IsDeleted).Select(TaskItemDto.FromDomain);
+        return Ok(deleted);
+    }
 }

@@ -20,4 +20,6 @@ public interface IProjectRepository
     Task SaveChangesAsync(CancellationToken ct = default);
 
     Task<Project?> GetIncludingDeletedAsync(Guid id, CancellationToken ct);
+
+    Task<IReadOnlyList<Project>> ListIncludingDeletedAsync(CancellationToken ct);
 }

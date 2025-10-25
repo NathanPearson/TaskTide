@@ -57,6 +57,9 @@ public sealed class EfTaskRepository : ITaskRepository
             .ThenBy(t => t.Title)
             .ToListAsync(ct);
 
+    public async Task<IReadOnlyList<TaskItem>> ListIncludingDeletedAsync(CancellationToken ct) =>
+    await db.Tasks.IgnoreQueryFilters().ToListAsync(ct);
+
     public Task SaveChangesAsync(CancellationToken ct = default)
         => db.SaveChangesAsync(ct);
 }

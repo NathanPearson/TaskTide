@@ -22,4 +22,6 @@ public interface ITaskRepository
     Task RestoreAsync(Guid id, CancellationToken ct);
 
     Task SaveChangesAsync(CancellationToken ct = default);
+
+    Task<IReadOnlyList<TaskItem>> ListIncludingDeletedAsync(CancellationToken ct);
 }

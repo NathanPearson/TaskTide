@@ -46,4 +46,14 @@ public sealed class EfProjectRepository : IProjectRepository
 
     public Task<Project?> GetIncludingDeletedAsync(Guid id, CancellationToken ct) =>
      db.Projects.IgnoreQueryFilters().FirstOrDefaultAsync(p => p.Id == id, ct);
+
+    public async Task<IReadOnlyList<Project>> ListIncludingDeletedAsync(CancellationToken ct)
+    {
+        var list = await db.Projects
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .ToListAsync(ct);
+
+        return list;
+    }
 }
