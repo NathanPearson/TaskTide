@@ -11,7 +11,10 @@ public sealed class EfTaskRepository : ITaskRepository
 {
     private readonly AppDbContext db;
 
-    public EfTaskRepository(AppDbContext db) => this.db = db;
+    public EfTaskRepository(AppDbContext db)
+    {
+        this.db = db;
+    }
 
     public async Task<TaskItem?> GetAsync(Guid id, CancellationToken ct) =>
         await db.Tasks.FirstOrDefaultAsync(t => t.Id == id, ct);

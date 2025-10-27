@@ -4,6 +4,7 @@
 
 namespace TaskTide.Api.Tasks;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TaskTide.Api.Tasks.Dtos;
 using TaskTide.Application.Abstractions;
@@ -11,6 +12,7 @@ using TaskTide.Domain.Entities;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public sealed class TasksController : ControllerBase
 {
     // GET /api/tasks?projectId={guid}
@@ -32,11 +34,13 @@ public sealed class TasksController : ControllerBase
     }
 
     // POST /api/tasks
+    [Authorize]
     [HttpPost]
     [ProducesResponseType(typeof(TaskItemDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Create(
         [FromServices] ITaskRepository repo,
+        [FromServices] ICurrentUser user,
         [FromBody] CreateTaskRequest req,
         CancellationToken ct)
     {
@@ -56,13 +60,11 @@ public sealed class TasksController : ControllerBase
         }
 
         var item = new TaskItem(req.Title, req.Description, req.DueUtc);
+        item.SetOwner(user.Id);
         item.MoveToProject(req.ProjectId);
-
         await repo.AddAsync(item, ct);
         await repo.SaveChangesAsync(ct);
-
-        var dto = TaskItemDto.FromDomain(item);
-        return CreatedAtAction(nameof(GetById), new { id = item.Id }, dto);
+        return CreatedAtAction(nameof(GetById), new { id = item.Id }, TaskItemDto.FromDomain(item));
     }
 
     // GET /api/tasks/{id}

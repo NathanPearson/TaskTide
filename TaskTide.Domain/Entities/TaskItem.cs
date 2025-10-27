@@ -24,6 +24,8 @@ public sealed class TaskItem
 
     public Project Project { get; private set; } = default!;
 
+    public Guid OwnerId { get; private set; }
+
     public void MoveToProject(Guid projectId) => ProjectId = projectId;
 
     public TaskItem(string title, string? description = null, DateTime? dueUtc = null)
@@ -88,4 +90,6 @@ public sealed class TaskItem
         IsDeleted = false;
         DeletedUtc = null;
     }
+
+    public void SetOwner(Guid userId) => OwnerId = userId;
 }

@@ -11,12 +11,18 @@ public sealed class UnitOfWorkActionFilter : IAsyncActionFilter
 {
     private readonly IUnitOfWork uow;
 
-    public UnitOfWorkActionFilter(IUnitOfWork uow) => this.uow = uow;
+    public UnitOfWorkActionFilter(IUnitOfWork uow)
+    {
+        this.uow = uow;
+    }
 
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
-        var executed = await next();         // run the action
-        if (executed.Exception is null) // only commit if no exception
+        // run the action
+        var executed = await next();
+
+        // only commit if no exception
+        if (executed.Exception is null)
         {
             await uow.SaveChangesAsync(context.HttpContext.RequestAborted);
         }

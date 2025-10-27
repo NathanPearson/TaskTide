@@ -20,6 +20,8 @@ public sealed class Project
 
     public IReadOnlyList<TaskItem> Tasks => tasks;
 
+    public Guid OwnerId { get; private set; }
+
     public Project(string name, string? color = null)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -46,4 +48,6 @@ public sealed class Project
     public void SoftDelete() => IsDeleted = true;
 
     public void Restore() => IsDeleted = false;
+
+    public void SetOwner(Guid userId) => OwnerId = userId;
 }

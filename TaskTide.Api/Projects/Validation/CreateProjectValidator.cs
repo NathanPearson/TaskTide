@@ -1,6 +1,7 @@
 // <copyright file="CreateProjectValidator.cs" company="TaskTide">
 // Copyright (c) TaskTide. All rights reserved.
 // </copyright>
+namespace TaskTide.Api.Projects.Validation;
 
 using FluentValidation;
 using TaskTide.Api.Projects.Dtos;

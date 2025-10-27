@@ -12,7 +12,10 @@ public sealed class EfProjectRepository : IProjectRepository
 {
     private readonly AppDbContext db;
 
-    public EfProjectRepository(AppDbContext db) => this.db = db;
+    public EfProjectRepository(AppDbContext db)
+    {
+        this.db = db;
+    }
 
     public Task<Project?> GetAsync(Guid id, CancellationToken ct) =>
         db.Projects.Include(p => p.Tasks).FirstOrDefaultAsync(p => p.Id == id, ct);

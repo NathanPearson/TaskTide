@@ -4,6 +4,7 @@
 
 namespace TaskTide.Api.Projects;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TaskTide.Api.Projects.Dtos;
 using TaskTide.Application.Abstractions;
@@ -11,11 +12,17 @@ using TaskTide.Domain.Entities;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public sealed class ProjectsController : ControllerBase
 {
     private readonly IProjectRepository repo;
+    private readonly ICurrentUser currentUser;
 
-    public ProjectsController(IProjectRepository repo) => this.repo = repo;
+    public ProjectsController(IProjectRepository repo, ICurrentUser currentUser)
+    {
+        this.repo = repo;
+        this.currentUser = currentUser;
+    }
 
     // GET /api/projects
     [HttpGet]
@@ -27,7 +34,7 @@ public sealed class ProjectsController : ControllerBase
     }
 
     // GET /api/projects/{id}
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}", Name = "GetProjectById")]
     [ProducesResponseType(typeof(ProjectDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ProjectDto>> Get(Guid id, CancellationToken ct)
@@ -44,9 +51,10 @@ public sealed class ProjectsController : ControllerBase
     // POST /api/projects
     [HttpPost]
     [ProducesResponseType(typeof(ProjectDto), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Create([FromBody] CreateProjectRequest req, CancellationToken ct)
+    public async Task<ActionResult<ProjectDto>> Create([FromBody] CreateProjectRequest req, CancellationToken ct)
     {
         var p = new Project(req.Name, req.Color);
+        p.SetOwner(currentUser.Id);
         await repo.AddAsync(p, ct);
         await repo.SaveChangesAsync(ct);
         return CreatedAtAction(nameof(Get), new { id = p.Id }, new ProjectDto(p.Id, p.Name, p.Color, 0));
