@@ -60,79 +60,79 @@ public static class DependencyInjection
 
         if (!await db.Projects.AnyAsync(ct))
         {
-            var inboxAlice = new Project("Inbox (Alice)", "#3f51b5");
+            var inboxAlice = new Project("Inbox (Alice): Where ideas brew", "#3f51b5");
             inboxAlice.SetOwner(u1.Id);
             db.Projects.Add(inboxAlice);
             await db.SaveChangesAsync(ct);
 
             db.Tasks.AddRange(
-                new TaskItem("Try TaskTide", "Create your first task", DateTime.UtcNow.AddDays(1))
+                new TaskItem("Try TaskTide Welcome aboard!", "Create your first task (pro tip: add details)", DateTime.UtcNow.AddDays(1))
                     .WithProject(inboxAlice.Id).OwnedBy(u1.Id),
-                new TaskItem("Wire UI to API", null, DateTime.UtcNow.AddDays(2))
+                new TaskItem("Wire UI to API (caffeinate & connect)", null, DateTime.UtcNow.AddDays(2))
                     .WithProject(inboxAlice.Id).OwnedBy(u1.Id),
-                new TaskItem("Polish validation", "Both client and server", null)
+                new TaskItem("Polish validation", "Both client and server; be ruthless with bad input", null)
                     .WithProject(inboxAlice.Id).OwnedBy(u1.Id));
 
-            var inboxBob = new Project("Inbox (Bob)", "#009688");
+            var inboxBob = new Project("Inbox (Bob): The Bat-Signal", "#009688");
             inboxBob.SetOwner(u2.Id);
             db.Projects.Add(inboxBob);
             await db.SaveChangesAsync(ct);
 
             db.Tasks.AddRange(
-                new TaskItem("Review PRs", null, DateTime.UtcNow.AddDays(1))
+                new TaskItem("Review PRs", "Be nice...", DateTime.UtcNow.AddDays(1))
                     .WithProject(inboxBob.Id).OwnedBy(u2.Id),
-                new TaskItem("Plan sprint", null, null)
+                new TaskItem("Plan sprint", "Will anyone look at jira before hand?", null)
                     .WithProject(inboxBob.Id).OwnedBy(u2.Id));
             await db.SaveChangesAsync(ct);
 
-            var workAlice = new Project("Work (Alice)", "#ff9800");
+            var workAlice = new Project("Work (Alice) Serious Business", "#ff9800");
             workAlice.SetOwner(u1.Id);
             db.Projects.Add(workAlice);
             await db.SaveChangesAsync(ct);
 
-            var finishedReport = new TaskItem("Finish report", "Complete the quarterly report", DateTime.UtcNow.AddDays(3))
+            var finishedReport = new TaskItem("Finish report", "Complete the quarterly report include charts and tasteful gifs", DateTime.UtcNow.AddDays(3))
                 .WithProject(workAlice.Id).OwnedBy(u1.Id);
             finishedReport.Complete();
             db.Tasks.Add(finishedReport);
 
-            var personalAlice = new Project("Personal (Alice)", "#e91e63");
+            var personalAlice = new Project("Personal (Alice) Life & errands", "#e91e63");
             personalAlice.SetOwner(u1.Id);
             db.Projects.Add(personalAlice);
             await db.SaveChangesAsync(ct);
 
-            var grocery = new TaskItem("Buy groceries", null, null)
+            var grocery = new TaskItem("Buy groceries", "Must have caffine", null)
                 .WithProject(personalAlice.Id).OwnedBy(u1.Id);
             grocery.Complete();
             db.Tasks.Add(grocery);
 
-            var workBob = new Project("Work (Bob)", "#795548");
+            var workBob = new Project("Work (Bob) Dev Shenanigans", "#795548");
             workBob.SetOwner(u2.Id);
             db.Projects.Add(workBob);
             await db.SaveChangesAsync(ct);
 
-            var bobTask = new TaskItem("Fix bug in API", null, DateTime.UtcNow.AddDays(2))
+            var bobTask = new TaskItem("Fix bug in API", "Always blame the cache", DateTime.UtcNow.AddDays(2))
                 .WithProject(workBob.Id).OwnedBy(u2.Id);
             bobTask.Complete();
             db.Tasks.Add(bobTask);
 
             await db.SaveChangesAsync(ct);
 
-            var deletedProjectAlice = new Project("Archived (Alice)", "#757575");
+            var deletedProjectAlice = new Project("Archived (Alice) Museum of Finished Things", "#757575");
             deletedProjectAlice.SetOwner(u1.Id);
             deletedProjectAlice.SoftDelete();
             db.Projects.Add(deletedProjectAlice);
 
-            var deletedTaskAlice = new TaskItem("Old task (deleted)", "This task was deleted", null)
+            var deletedTaskAlice = new TaskItem("Old task (deleted) RIP", "This task was deleted in the interest of archival glory", null)
                 .WithProject(deletedProjectAlice.Id).OwnedBy(u1.Id);
             deletedTaskAlice.SoftDelete();
             db.Tasks.Add(deletedTaskAlice);
 
-            var deletedProjectBob = new Project("Archived (Bob)", "#666666");
+            var deletedProjectBob = new Project("Archived (Bob) Dusty Shelf", "#666666");
             deletedProjectBob.SetOwner(u2.Id);
             deletedProjectBob.SoftDelete();
             db.Projects.Add(deletedProjectBob);
 
-            var deletedTaskBob = new TaskItem("Old task (deleted)", null, null)
+            var deletedTaskBob = new TaskItem("Old task (deleted)", "Did I do that?", null)
                 .WithProject(deletedProjectBob.Id).OwnedBy(u2.Id);
             deletedTaskBob.SoftDelete();
             db.Tasks.Add(deletedTaskBob);
